@@ -91,7 +91,13 @@ Sets a route for all HTTP verbs
 **Example**
 
 ```javascript
-server.delete("/.*", function (res, req) {
+// Automatic RESTful handling of requests
+server.all("/.*", server.request);
+
+or
+
+// Custom handler
+server.all("/.*", function (res, req) {
 	// Some logic that handles CRUD operations
 	...
 
@@ -110,10 +116,7 @@ Sets a DELETE route
 **Example**
 
 ```javascript
-server.delete("/.*", function (res, req) {
-	fs.unlink(...);
-	server.respond(res, req, "", 204);
-});
+server.delete("/.*", server.request);
 ```
 
 ### error
@@ -127,8 +130,7 @@ Error handler for requests
 
 ```javascript
 server.all("/.*", function (res, req) {
-	if (something === true) server.error(res, req);
-	else server.respond(res, req, "", 204);
+	something === true ? server.error(res, req) : server.request(res, req);
 });
 ```
 
@@ -142,9 +144,7 @@ Sets a GET route
 **Example**
 
 ```javascript
-server.get("/.*", function (res, req) {
-	server.request(res, req);
-});
+server.get("/.*", server.request);
 ```
 
 ### hash
@@ -185,9 +185,7 @@ Sets a POST route (create)
 **Example**
 
 ```javascript
-server.post("/.*", function (res, req) {
-	server.request(res, req);
-});
+server.post("/.*", server.request);
 ```
 
 ### proxy
@@ -196,6 +194,13 @@ Proxies a request to a Server
 	@param  {String} origin Host to proxy (e.g. http://hostname)
 	@param  {String} route  Route to proxy
 	@return {Object}        Instance
+
+** Example **
+
+```javascript
+server.proxy("http://localhost:8001", "/api");
+server.proxy("http://localhost:8001", "/api/[a-z]+");
+```
 
 ### put
 Sets a POST route (update)
@@ -207,9 +212,7 @@ Sets a POST route (update)
 **Example**
 
 ```javascript
-server.put("/.*", function (res, req) {
-	server.request(res, req);
-});
+server.put("/.*", server.request);
 ```
 
 ### request
@@ -218,6 +221,12 @@ Request handler which provides RESTful CRUD operations. Default route is for GET
 	@param  {Object} req HTTP(S) request Object
 	@param  {Object} res HTTP(S) response Object
 	@return {Object}     Instance
+
+**Example**
+
+```javascript
+server.request(req, res);
+```
 
 ### respond
 Echoes a response
@@ -235,15 +244,33 @@ Restarts the server
 
 	@return {Object} instance
 
+**Example**
+
+```javascript
+server.restart();
+```
+
 ### status
 Returns an Object describing the server status
 
 	@return {Object} Status
 
+**Example**
+
+```javascript
+server.status();
+```
+
 ### stop
 Stops the server
 
 	@return {Object} Status
+
+**Example**
+
+```javascript
+server.stop();
+```
 
 ### unset
 Unsets a route
@@ -251,6 +278,12 @@ Unsets a route
 	@param  {String} route URI Route, accepts '*' as a wildcard
 	@param  {String} verb  HTTP method
 	@return {Object}       Instance
+
+**Example**
+
+```javascript
+server.unset("/.*", "delete");
+```
 
 ### write
 Writes files to disk (POST & PUT)
