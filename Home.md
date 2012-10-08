@@ -2,6 +2,12 @@ Welcome to the turtle.io wiki!
 
 turtle.io is an easy to use web server for a node.js environment. Why have a complicated stack if you can have a super fast, async web server?
 
+**Features to implement**
+
+* Routes per hostname
+* Standard logging
+* Authentication
+
 ## Examples
 
 ### Virtual hosts
@@ -304,6 +310,14 @@ Writes files to disk (POST & PUT)
 	@param  {Object} res   HTTP response Object
 	@param  {Object} req   HTTP request Object
 	@return {Object}       Instance
+
+**Example**
+
+```javascript
+server.put("/.*", function (res, req) {
+	server.write(req.url, res, req);
+});
+```
 
 ## License
 Copyright (c) 2012 Jason Mulligan  
