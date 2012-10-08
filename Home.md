@@ -88,12 +88,33 @@ Sets a route for all HTTP verbs
 	@param  {Function} fn    Handler
 	@return {Object}         Instance
 
+**Example**
+
+```javascript
+server.delete("/.*", function (res, req) {
+	// Some logic that handles CRUD operations
+	...
+
+	// Respond to the Client
+	server.respond(res, req, output[, status code, headers]);
+});
+```
+
 ### delete
 Sets a DELETE route
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
 	@return {Object}         Instance
+
+**Example**
+
+```javascript
+server.delete("/.*", function (res, req) {
+	fs.unlink(...);
+	server.respond(res, req, "", 204);
+});
+```
 
 ### error
 Error handler for requests
@@ -102,6 +123,15 @@ Error handler for requests
 	@param  {Object} req Request Object
 	@return {Object}     Instance
 
+**Example**
+
+```javascript
+server.all("/.*", function (res, req) {
+	if (something === true) server.error(res, req);
+	else server.respond(res, req, "", 204);
+});
+```
+
 ### get
 Sets a GET route
 
@@ -109,13 +139,27 @@ Sets a GET route
 	@param  {Function} fn    Handler
 	@return {Object}         Instance
 
+**Example**
+
+```javascript
+server.get("/.*", function (res, req) {
+	server.request(res, req);
+});
+```
+
 ### hash
 Creates a hash of `arg`
 
 	@param  {Mixed}  arg     String or Buffer
-	@param  {String} encrypt [Optional] Type of encryption
-	@param  {String} digest  [Optional] Type of digest
+	@param  {String} encrypt [Optional] Type of encryption (default is MD5)
+	@param  {String} digest  [Optional] Type of digest (default is hex)
 	@return {String}         Hash of arg
+
+**Example**
+
+```javascript
+server.hash("hello world!");
+```
 
 ### log
 Logs a message
@@ -125,12 +169,26 @@ Logs a message
 	@param  {Boolean} display [Optional] Displays msgor on the console (default: true)
 	@return {Object}          Instance
 
+**Example**
+
+```javascript
+server.log("This will appear in the logs");
+```
+
 ### post
 Sets a POST route (create)
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
 	@return {Object}         Instance
+
+**Example**
+
+```javascript
+server.post("/.*", function (res, req) {
+	server.request(res, req);
+});
+```
 
 ### proxy
 Proxies a request to a Server
@@ -145,6 +203,14 @@ Sets a POST route (update)
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
 	@return {Object}         Instance
+
+**Example**
+
+```javascript
+server.put("/.*", function (res, req) {
+	server.request(res, req);
+});
+```
 
 ### request
 Request handler which provides RESTful CRUD operations. Default route is for GET only.
