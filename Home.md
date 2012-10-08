@@ -282,7 +282,7 @@ server.status();
 ### stop
 Stops the server
 
-	@return {Object} Status
+	@return {Object} Instance
 
 **Example**
 
