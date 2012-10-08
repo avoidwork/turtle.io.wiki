@@ -81,12 +81,33 @@ Virtual hosts the server will respond for, `key` is the hostname & `value` is th
 
 ## API
 
+### all
+Sets a route for all HTTP verbs
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
+### delete
+Sets a DELETE route
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
 ### error
 Error handler for requests
 
 	@param  {Object} res Response Object
 	@param  {Object} req Request Object
 	@return {Object}     Instance
+
+### get
+Sets a GET route
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
 
 ### hash
 Creates a hash of `arg`
@@ -104,12 +125,26 @@ Logs a message
 	@param  {Boolean} display [Optional] Displays msgor on the console (default: true)
 	@return {Object}          Instance
 
+### post
+Sets a POST route (create)
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
 ### proxy
 Proxies a request to a Server
 
 	@param  {String} origin Host to proxy (e.g. http://hostname)
 	@param  {String} route  Route to proxy
 	@return {Object}        Instance
+
+### put
+Sets a POST route (update)
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
 
 ### request
 Request handler which provides RESTful CRUD operations. Default route is for GET only.
@@ -150,41 +185,6 @@ Unsets a route
 	@param  {String} route URI Route, accepts '*' as a wildcard
 	@param  {String} verb  HTTP method
 	@return {Object}       Instance
-
-### all
-Sets a route for all HTTP verbs
-
-	@param  {RegExp}   route Route
-	@param  {Function} fn    Handler
-	@return {Object}         Instance
-
-### delete
-Sets a DELETE route
-
-	@param  {RegExp}   route Route
-	@param  {Function} fn    Handler
-	@return {Object}         Instance
-
-### get
-Sets a GET route
-
-	@param  {RegExp}   route Route
-	@param  {Function} fn    Handler
-	@return {Object}         Instance
-
-### post
-Sets a POST route (create)
-
-	@param  {RegExp}   route Route
-	@param  {Function} fn    Handler
-	@return {Object}         Instance
-
-### put
-Sets a POST route (update)
-
-	@param  {RegExp}   route Route
-	@param  {Function} fn    Handler
-	@return {Object}         Instance
 
 ### write
 Writes files to disk (POST & PUT)
