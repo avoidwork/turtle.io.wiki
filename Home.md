@@ -193,7 +193,7 @@ Proxies a request to a Server
 	@param  {String} route  Route to proxy
 	@return {Object}        Instance
 
-** Example **
+**Example**
 
 ```javascript
 server.proxy("http://localhost:8001", "/api");
@@ -248,6 +248,20 @@ Restarts the server
 server.restart();
 ```
 
+### start
+Starts the server
+
+	@return {Object} Status
+
+**Example**
+
+```javascript
+// Start with defaults, e.g. localhost:8000
+server.start();
+
+// or start with customization
+server.start({port: 80, root: "/var/www"});
+```
 ### status
 Returns an Object describing the server status
 
