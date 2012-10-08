@@ -81,6 +81,119 @@ Virtual hosts the server will respond for, `key` is the hostname & `value` is th
 
 ## API
 
+### error
+Error handler for requests
+
+	@param  {Object} res Response Object
+	@param  {Object} req Request Object
+	@return {Object}     Instance
+
+### hash
+Creates a hash of `arg`
+
+	@param  {Mixed}  arg     String or Buffer
+	@param  {String} encrypt [Optional] Type of encryption
+	@param  {String} digest  [Optional] Type of digest
+	@return {String}         Hash of arg
+
+### log
+Logs a message
+
+	@param  {Mixed}   msg     Error Object or String
+	@param  {Boolean} error   [Optional] Write to error log (default: false)
+	@param  {Boolean} display [Optional] Displays msgor on the console (default: true)
+	@return {Object}          Instance
+
+### proxy
+Proxies a request to a Server
+
+	@param  {String} origin Host to proxy (e.g. http://hostname)
+	@param  {String} route  Route to proxy
+	@return {Object}        Instance
+
+### request
+Request handler which provides RESTful CRUD operations. Default route is for GET only.
+
+	@param  {Object} req HTTP(S) request Object
+	@param  {Object} res HTTP(S) response Object
+	@return {Object}     Instance
+
+### respond
+Echoes a response
+
+	@param  {Object}  res             Response object
+	@param  {Object}  req             Request object
+	@param  {Mixed}   output          [Optional] Response
+	@param  {Number}  status          [Optional] HTTP status code, default is 200
+	@param  {Object}  responseHeaders [Optional] HTTP headers to decorate the response with
+	@param  {Boolean} end             Signal the end of transmission, default is true
+	@return {Objet}                   Instance
+
+### restart
+Restarts the server
+
+	@return {Object} instance
+
+### status
+Returns an Object describing the server status
+
+	@return {Object} Status
+
+### stop
+Stops the server
+
+	@return {Object} Status
+
+### unset
+Unsets a route
+
+	@param  {String} route URI Route, accepts '*' as a wildcard
+	@param  {String} verb  HTTP method
+	@return {Object}       Instance
+
+### all
+Sets a route for all HTTP verbs
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
+### delete
+Sets a DELETE route
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
+### get
+Sets a GET route
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
+### post
+Sets a POST route (create)
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
+### put
+Sets a POST route (update)
+
+	@param  {RegExp}   route Route
+	@param  {Function} fn    Handler
+	@return {Object}         Instance
+
+### write
+Writes files to disk (POST & PUT)
+
+	@param  {String} path  File path
+	@param  {Object} res   HTTP response Object
+	@param  {Object} req   HTTP request Object
+	@return {Object}       Instance
+
 ## License
 Copyright (c) 2012 Jason Mulligan  
 Licensed under the BSD-3 license.
