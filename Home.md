@@ -80,3 +80,7 @@ _Object_
 Virtual hosts the server will respond for, `key` is the hostname & `value` is the directory relative to `root`.
 
 ## API
+
+## License
+Copyright (c) 2012 Jason Mulligan  
+Licensed under the BSD-3 license.
