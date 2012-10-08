@@ -94,9 +94,7 @@ Sets a route for all HTTP verbs
 // Automatic RESTful handling of requests
 server.all("/.*", server.request);
 
-or
-
-// Custom handler
+// or custom handling
 server.all("/.*", function (res, req) {
 	// Some logic that handles CRUD operations
 	...
