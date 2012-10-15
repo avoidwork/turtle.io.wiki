@@ -4,9 +4,7 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 
 **Features to implement**
 
-* Routes per hostname
-* Standard logging
-* Authentication
+* Authentication (basic & digest)
 
 ## Examples
 
@@ -70,6 +68,16 @@ _Array_
 
 Files to look for when accessing a directory resource.
 
+### cert
+_Object_
+
+SSL certificate
+
+### key
+_Object_
+
+SSL certificate key/pem
+
 ### logs
 _Object_
 
@@ -92,6 +100,7 @@ Sets a route for all HTTP verbs
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
+	@param  {String}   host  [Optional] Hostname this route is for (default is all)
 	@return {Object}         Instance
 
 **Example**
@@ -115,6 +124,7 @@ Sets a DELETE route
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
+	@param  {String}   host  [Optional] Hostname this route is for (default is all)
 	@return {Object}         Instance
 
 **Example**
@@ -143,6 +153,7 @@ Sets a GET route
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
+	@param  {String}   host  [Optional] Hostname this route is for (default is all)
 	@return {Object}         Instance
 
 **Example**
@@ -184,6 +195,7 @@ Sets a POST route (create)
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
+	@param  {String}   host  [Optional] Hostname this route is for (default is all)
 	@return {Object}         Instance
 
 **Example**
@@ -197,6 +209,7 @@ Proxies a request to a Server
 
 	@param  {String} origin Host to proxy (e.g. http://hostname)
 	@param  {String} route  Route to proxy
+	@param  {String} host   [Optional] Hostname this route is for (default is all)
 	@return {Object}        Instance
 
 **Example**
@@ -211,6 +224,7 @@ Sets a POST route (update)
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
+	@param  {String}   host  [Optional] Hostname this route is for (default is all)
 	@return {Object}         Instance
 
 **Example**
