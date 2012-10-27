@@ -2,10 +2,6 @@ Welcome to the turtle.io wiki!
 
 turtle.io is an easy to use web server for a node.js environment. Why have a complicated stack if you can have a super fast, async web server?
 
-**Features to implement**
-
-* Authentication (basic & digest)
-
 ## Examples
 
 ### Virtual hosts
@@ -92,6 +88,17 @@ Relative path to the web root directory.
 _Object_
 
 Virtual hosts the server will respond for, `key` is the hostname & `value` is the directory relative to `root`.
+
+### auth
+_Object_
+
+HTTP Authentication configuration, `key` is the hostname & `value` is the parameters. The following are valid:
+
+* authRealm - Authentication realm.
+* authFile - File where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access.
+* authList - List where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access, ignored if authFile is specified.
+* authType - Type of authentication, may be basic or digest, optional, default is basic.
+* algorithm - Algorithm that will be used for authentication, may be MD5 or MD5-sess, optional, default is MD5. Only for digest authType.
 
 ## API
 
