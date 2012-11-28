@@ -34,9 +34,7 @@ var config    = require("./config.json"),
     server    = new turtle_io();
 
 // Setting proxy routes
-server.proxy(config.api, "/api");
-server.proxy(config.api, "/api/[a-z]+");
-server.proxy(config.api, "/api/[a-z]+/[a-z0-9]+");
+server.proxy("https://api.github.com", "/github"[, "hostname"]);
 
 server.start(config);
 ```
@@ -223,7 +221,6 @@ Proxies a request to a Server
 
 ```javascript
 server.proxy("http://localhost:8001", "/api");
-server.proxy("http://localhost:8001", "/api/[a-z]+");
 ```
 
 ### put
