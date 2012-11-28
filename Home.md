@@ -124,6 +124,37 @@ server.all("/.*", function (res, req) {
 });
 ```
 
+### compressed
+Pipes compressed asset to Client, or schedules the creation of the asset
+
+	@param  {Object}  res     HTTP response Object
+	@param  {Object}  req     HTTP request Object
+	@param  {String}  etag    Etag header
+	@param  {String}  arg     Response body
+	@param  {Number}  code    Response status code
+	@param  {Object}  headers HTTP headers
+	@param  {Boolean} local   [Optional] Indicates arg is a file path, default is false
+	@return {Objet}          Instance
+
+**Example**
+
+```javascript
+server.compressed(res, req, "abcdef", "Hello world!");
+```
+
+### compression
+Determines what/if compression is supported for a request
+
+	@param  {String} agent    User-Agent header value
+	@param  {String} encoding Accept-Encoding header value
+	@return {Mixed}           Supported compression or null
+
+**Example**
+
+```javascript
+server.compression("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_8_2) AppleWebKit/537.11 (KHTML, like Gecko) Chrome/23.0.1271.91 Safari/537.11", "gzip,deflate,sdch"); // gzip
+```
+
 ### delete
 Sets a DELETE route
 
@@ -179,6 +210,20 @@ Creates a hash of `arg`
 
 ```javascript
 server.hash("hello world!");
+```
+
+### headers
+Sets response headers
+
+	@param  {Object}  res             Response object
+	@param  {Object}  req             Request object
+	@param  {Number}  status          [Optional] HTTP status code, default is 200
+	@param  {Object}  responseHeaders [Optional] HTTP headers to decorate the response with
+
+**Example**
+
+```javascript
+server.headers(res, req, 200, {"Content-Length": 1234, "Content-Type": "application/json"});
 ```
 
 ### log
