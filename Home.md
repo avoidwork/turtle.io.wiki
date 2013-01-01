@@ -282,6 +282,21 @@ Sets a POST route (update)
 server.put("/.*", server.request);
 ```
 
+### redirect
+Sets a temporary or permanent redirection for a route
+
+	@param  {String}  route     Route to redirect
+	@param  {String}  url       URL to redirect the Client to
+	@param  {String}  host      [Optional] Hostname this route is for (default is all)
+	@param  {Boolean} permanent [Optional] `true` will indicate the redirection is permanent
+	@return {Object}            instance
+
+**Example**
+
+```javascript
+server.redirect("/.*", "http://signup.ottawa.io", "ottawa.io");
+```
+
 ### request
 Request handler which provides RESTful CRUD operations. Default route is for GET only.
 
