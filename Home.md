@@ -78,6 +78,11 @@ _Object_
 
 [Optional] SSL certificate key/pem
 
+### lag
+_Number_
+
+Milliseconds to configure `toobusy.maxLag()`, default is 70.
+
 ### logs
 _Object_
 
