@@ -13,10 +13,10 @@ var turtle_io = require("turtle.io"),
     server    = new turtle_io(),
     params    = {};
 
-params.debug  = true; // verbose console output
-params.port   = 80;
-params.root   = "/var/www";
-params.vhosts = {
+params.default = "mysite.com";
+params.port    = 80;
+params.root    = "/var/www";
+params.vhosts  = {
 	"mysite.com"         : "mysite.com",
 	"another-domain.com" : "another-domain.com"
 }
@@ -42,15 +42,26 @@ server.start(config);
 ## Configuration
 Configuration values can be set by editing `config.json` in the turtle.io directory, or by passing an Object to `start()`.
 
-### debug
-_Boolean (false)_
+### auth
+_Object_
 
-Determines if verbose log output to the console occurs.
+[Optional] HTTP Authentication configuration, `key` is the hostname & `value` is the parameters. The following are valid:
 
-### port
-_Number (8000)_
+* authRealm - Authentication realm.
+* authFile - File where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access.
+* authList - List where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access, ignored if authFile is specified.
+* authType - Type of authentication, may be basic or digest, optional, default is basic.
+* algorithm - Algorithm that will be used for authentication, may be MD5 or MD5-sess, optional, default is MD5. Only for digest authType.
 
-Port the server will listen on.
+### cert
+_Object_
+
+[Optional] SSL certificate
+
+### default
+_String_
+
+[Optional] Default hostname to handle requests which are not specified within _vhosts_; must be a valid entry within _vhosts_.
 
 ### headers
 _Object_
@@ -62,20 +73,20 @@ _Array_
 
 Files to look for when accessing a directory resource.
 
-### cert
-_Object_
-
-SSL certificate
-
 ### key
 _Object_
 
-SSL certificate key/pem
+[Optional] SSL certificate key/pem
 
 ### logs
 _Object_
 
 Logging configuration.
+
+### port
+_Number (8000)_
+
+Port the server will listen on.
 
 ### root
 _String (./sites)_
@@ -86,17 +97,6 @@ Relative path to the web root directory.
 _Object_
 
 Virtual hosts the server will respond for, `key` is the hostname & `value` is the directory relative to `root`.
-
-### auth
-_Object_
-
-HTTP Authentication configuration, `key` is the hostname & `value` is the parameters. The following are valid:
-
-* authRealm - Authentication realm.
-* authFile - File where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access.
-* authList - List where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access, ignored if authFile is specified.
-* authType - Type of authentication, may be basic or digest, optional, default is basic.
-* algorithm - Algorithm that will be used for authentication, may be MD5 or MD5-sess, optional, default is MD5. Only for digest authType.
 
 ## API
 
