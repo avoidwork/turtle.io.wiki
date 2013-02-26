@@ -328,7 +328,8 @@ Echoes a response
 	@param  {Mixed}   output          [Optional] Response
 	@param  {Number}  status          [Optional] HTTP status code, default is 200
 	@param  {Object}  responseHeaders [Optional] HTTP headers to decorate the response with
-	@param  {Boolean} end             Signal the end of transmission, default is true
+	@param  {Object}  timer           [Optional] Date instance, if not supplied 0 will appear erroneously
+	@param  {Boolean} end             [Optional] Enable compression of the response (if supported)
 	@return {Objet}                   Instance
 
 ### restart
