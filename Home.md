@@ -2,6 +2,8 @@ Welcome to the turtle.io wiki!
 
 turtle.io is an easy to use web server for a node.js environment. Why have a complicated stack if you can have a super fast, async web server?
 
+As of 0.6.1, custom routes receive a third parameter of a Date instance. This should be passed as a sixth parameter to `this.respond` if DTrace probes are important to you!
+
 ## Examples
 
 ### Virtual hosts
