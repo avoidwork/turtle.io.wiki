@@ -112,6 +112,7 @@ Sets a route for all HTTP verbs
 
 	@param  {RegExp}   route Route
 	@param  {Function} fn    Handler
+	@param  {Object}   timer Date instance
 	@param  {String}   host  [Optional] Hostname this route is for (default is all)
 	@return {Object}         Instance
 
@@ -122,12 +123,12 @@ Sets a route for all HTTP verbs
 server.all("/.*", server.request);
 
 // or custom handling
-server.all("/.*", function (res, req) {
+server.all("/.*", function (res, req, timer) {
 	// Some logic that handles CRUD operations
 	...
 
 	// Respond to the Client
-	server.respond(res, req, output[, status code, headers]);
+	server.respond(res, req, output[, status code, headers, timer]);
 });
 ```
 
@@ -140,13 +141,14 @@ Pipes compressed asset to Client, or schedules the creation of the asset
 	@param  {String}  arg     Response body
 	@param  {Number}  code    Response status code
 	@param  {Object}  headers HTTP headers
+	@param  {Object}  timer   Date instance
 	@param  {Boolean} local   [Optional] Indicates arg is a file path, default is false
 	@return {Objet}          Instance
 
 **Example**
 
 ```javascript
-server.compressed(res, req, "abcdef", "Hello world!");
+server.compressed(res, req, "abcdef", "Hello world!"[, timer]);
 ```
 
 ### compression
@@ -179,15 +181,16 @@ server.delete("/.*", server.request);
 ### error
 Error handler for requests
 
-	@param  {Object} res Response Object
-	@param  {Object} req Request Object
-	@return {Object}     Instance
+	@param  {Object} res   Response Object
+	@param  {Object} req   Request Object
+	@param  {Object} timer Date instance
+	@return {Object}       Instance
 
 **Example**
 
 ```javascript
-server.all("/.*", function (res, req) {
-	something === true ? server.error(res, req) : server.request(res, req);
+server.all("/.*", function (res, req, timer) {
+	something === true ? server.error(res, req, timer) : server.request(res, req, timer);
 });
 ```
 
@@ -394,13 +397,14 @@ Writes files to disk (POST & PUT)
 	@param  {String} path  File path
 	@param  {Object} res   HTTP response Object
 	@param  {Object} req   HTTP request Object
+	@param  {Object} timer Date instance
 	@return {Object}       Instance
 
 **Example**
 
 ```javascript
-server.put("/.*", function (res, req) {
-	server.write(req.url, res, req);
+server.put("/.*", function (res, req, timer) {
+	server.write(req.url, res, req, timer);
 });
 ```
 
