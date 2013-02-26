@@ -332,6 +332,12 @@ Echoes a response
 	@param  {Boolean} end             [Optional] Enable compression of the response (if supported)
 	@return {Objet}                   Instance
 
+**Example**
+
+```javascript
+server.respond(res, req, output[, status code, headers, timer]);
+```
+
 ### restart
 Restarts the server
 
