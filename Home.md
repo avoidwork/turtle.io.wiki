@@ -41,8 +41,8 @@ server.proxy("https://api.github.com", "/github"[, "hostname"]);
 server.start(config);
 ```
 
-## Handling PATCH/POST/PUT Uploads
-The `request` object which is passed to every route handler as the second argument, will have a `body` property with the payload from the Client. It will not be coerced to another format, so if you expect JSON, you'll have to `JSON.parse()` it yourself (for now).
+## Handling Uploads
+The `request` object which is passed to every route handler as the second argument, will have a `body` property with the payload from the Client. It will not be coerced to another format, so if you expect JSON, you'll have to `JSON.parse()` it yourself (for now). This only applies to `PATCH`, `POST`, & `PUT` requests.
 
 ## Configuration
 Configuration values can be set by editing `config.json` in the turtle.io directory, or by passing an Object to `start()`.
