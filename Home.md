@@ -368,7 +368,7 @@ server.start();
 // or start with customization
 server.start({port: 80, root: "/var/www"});
 
-// or start with customization
+// or start with customization & error handling
 server.start({port: 80, root: "/var/www"}, function (res, req) {
 	server.respond(res, req, "custom error", 500);
 });
