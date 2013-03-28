@@ -355,7 +355,9 @@ server.restart();
 ### start
 Starts the server
 
-	@return {Object} Status
+	@param  {Object}   args Parameters to set
+	@param  {Function} fn   [Optional] Error handler
+	@return {Object}        Instance
 
 **Example**
 
@@ -365,6 +367,11 @@ server.start();
 
 // or start with customization
 server.start({port: 80, root: "/var/www"});
+
+// or start with customization
+server.start({port: 80, root: "/var/www"}, function (res, req) {
+	server.respond(res, req, "custom error", 500);
+});
 ```
 ### status
 Returns an Object describing the server status
