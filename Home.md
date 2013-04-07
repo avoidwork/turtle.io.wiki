@@ -312,7 +312,7 @@ Queues a request for processing
 server.post("/tokens", function (res, req, timer) {
 	server.queue(res, req, function () {
 		...
-	}, timer);
+	}, undefined, {Allow: "GET, POST"}, timer);
 });
 ```
 
