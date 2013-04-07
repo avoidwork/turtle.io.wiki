@@ -295,6 +295,27 @@ Sets a POST route (update)
 server.put("/.*", server.request);
 ```
 
+### queue
+Queues a request for processing
+
+	@param  {Object}   res      HTTP(S) response Object
+	@param  {Object}   req      HTTP(S) request Object
+	@param  {Function} callback Callback function to execute when processed
+	@param  {String}   id       [Optional] Queue item ID
+	@param  {Object}   headers  [Optional] HTTP headers to decorate the response with
+	@param  {Object}   timer    [Optional] Date instance
+	@return {Object}            Instance
+
+**Example**
+
+```javascript
+server.post("/tokens, function (res, req, timer) {
+	server.queue(res, req, function () {
+		...
+	}, timer);
+});
+```
+
 ### redirect
 Sets a temporary or permanent redirection for a route
 
@@ -393,6 +414,18 @@ Stops the server
 
 ```javascript
 server.stop();
+```
+
+### url
+Concatinates the request URL
+
+	@param  {Object} req HTTP(S) request Object
+	@return {String}     Complete request URL
+
+**Example**
+
+```javascript
+var url = server.url(req);
 ```
 
 ### unset
