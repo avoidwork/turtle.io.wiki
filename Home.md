@@ -416,18 +416,6 @@ Stops the server
 server.stop();
 ```
 
-### url
-Concatinates the request URL
-
-	@param  {Object} req HTTP(S) request Object
-	@return {String}     Complete request URL
-
-**Example**
-
-```javascript
-var url = server.url(req);
-```
-
 ### unset
 Unsets a route
 
@@ -439,6 +427,18 @@ Unsets a route
 
 ```javascript
 server.unset("/.*", "delete");
+```
+
+### url
+Concatinates the request URL
+
+	@param  {Object} req HTTP(S) request Object
+	@return {String}     Complete request URL
+
+**Example**
+
+```javascript
+var url = server.url(req);
 ```
 
 ### write
