@@ -309,7 +309,7 @@ Queues a request for processing
 **Example**
 
 ```javascript
-server.post("/tokens, function (res, req, timer) {
+server.post("/tokens", function (res, req, timer) {
 	server.queue(res, req, function () {
 		...
 	}, timer);
