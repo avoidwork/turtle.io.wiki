@@ -98,6 +98,11 @@ _Number (8000)_
 
 Port the server will listen on.
 
+### queue
+_Object_
+
+Request queue settings.
+
 ### root
 _String (./sites)_
 
