@@ -508,6 +508,19 @@ Restarts the server
 server.restart();
 ```
 
+### routes
+Retrieves routes
+
+	@param  {String} method [Optional] HTTP method/verb
+	@param  {String} host   [Optional] Host to lookup, defaults to `all`
+	@return {Object}        Hash of routes
+
+**Example**
+
+```javascript
+var routes = server.routes();
+```
+
 ### session.create
 Creates a session
 
