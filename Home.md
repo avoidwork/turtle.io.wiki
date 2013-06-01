@@ -129,7 +129,7 @@ _Object_
 [Optional] Session configuration.
 
 * id - Session cookie name (sid)
-* salt - Salt generating `id` value (turtleio) [recommended to change this]
+* salt - Salt for creating a cipher of the session id (turtleio) [recommended to change this] - reused by `server.cipher()`
 * valid - Semantic representation of how long a session is valid ("15 minutes")
 * gc - Milliseconds between garbage collection of expired sessions (60000)
 
