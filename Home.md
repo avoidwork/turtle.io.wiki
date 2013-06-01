@@ -249,7 +249,7 @@ Gets a list cookies from the request headers
 **Example**
 
 ```javascript
-var cookies = server.cookie.list("myCookie");
+var cookies = server.cookie.list(req);
 ```
 
 ### cookie.set
