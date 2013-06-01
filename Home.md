@@ -113,15 +113,25 @@ _Object_
 
 [Optional] Request queue settings.
 
-* status - Boolean representing queue status URI availability
-* size - Batch size of queue processing
-* time - Milliseconds between queue processing
-* handler - Queue processing function
+* status - Boolean representing queue status URI availability (true)
+* size - Batch size of queue processing (200)
+* time - Milliseconds between queue processing (1000)
+* handler - Queue processing function (null)
 
 ### root
 _String (./sites)_
 
 Relative path to the web root directory.
+
+### session
+_Object_
+
+[Optional] Session configuration.
+
+* id - Session cookie name (sid)
+* salt - Salt generating `id` value (turtleio) [recommended to change this]
+* valid - Semantic representation of how long a session is valid ("15 minutes")
+* gc - Milliseconds between garbage collection of expired sessions (60000)
 
 ### uid
 _Number (null)_
