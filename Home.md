@@ -11,19 +11,24 @@ As of 0.6.1, custom routes receive a third parameter of a Date instance. This sh
 Virtual host keys are the hostname, and the value is the directory relative to "root".
 
 ```javascript
-var turtle_io = require("turtle.io"),
-    server    = new turtle_io(),
-    params    = {};
+var turtle = require("turtle.io"),
+    config, server;
 
-params.default = "mysite.com";
-params.port    = 80;
-params.root    = "/var/www";
-params.vhosts  = {
-	"mysite.com"         : "mysite.com",
-	"another-domain.com" : "another-domain.com"
+config = {
+	default : "mycompany.com",
+	ps      : 10,
+	uid     : 100,
+	port    : 80,
+	root    : "/var/www",
+	vhosts  : {
+		"mycompany.com"      : "mycompany.com",
+		"www.mycompany.com"  : "mycompany.com",
+		"blog.mycompany.com" : "blog.mycompany.com"
+	}
 }
 
-server.start(params);
+server = new turtle();
+server.start(config);
 ```
 
 ### Proxy routes
