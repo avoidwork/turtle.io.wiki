@@ -211,6 +211,65 @@ Creates a cipher from two input parameters
 server.cipher("Hello World!");
 ```
 
+### cookie.expire
+Expires a cookie if it exists
+
+	@param  {Object}  res    HTTP(S) response Object
+	@param  {String}  name   Name of the cookie to expire
+	@param  {String}  domain [Optional] Domain to set the cookie for
+	@param  {Boolean} secure [Optional] Make the cookie only accessible via SSL
+	@param  {String}  path   [Optional] Path the cookie is for
+	@return {String}         Name of the expired cookie
+
+**Example**
+
+```javascript
+server.cookie.expire(res, "myCookie", "mydomain.com");
+```
+
+### cookie.get
+Gets a cookie from the request headers
+
+	@param  {Object} req  HTTP(S) request Object
+	@param  {String} name Name of the cookie to get
+	@return {Mixed}       Cookie or undefined
+
+**Example**
+
+```javascript
+var myCookieValue = server.cookie.get(req, "myCookie");
+```
+
+### cookie.list
+Gets a list cookies from the request headers
+
+	@param  {Object} req HTTP(S) request Object
+	@return {Object}     Collection of cookies
+
+**Example**
+
+```javascript
+var cookies = server.cookie.list("myCookie");
+```
+
+### cookie.set
+Sets a cookie in the response headers
+
+	@param  {Object}  res    HTTP(S) response Object
+	@param  {String}  name   Name of the cookie to create
+	@param  {String}  value  Value to set
+	@param  {String}  offset A positive or negative integer followed by "d", "h", "m" or "s"
+	@param  {String}  domain [Optional] Domain to set the cookie for
+	@param  {Boolean} secure [Optional] Make the cookie only accessible via SSL
+	@param  {String}  path   [Optional] Path the cookie is for
+	@return {Undefined}      undefined
+
+**Example**
+
+```javascript
+server.cookie.set(res, "myCookie", "is awesome!", "7d", "mydomain.com");
+```
+
 ### compressed
 Pipes compressed asset to Client, or schedules the creation of the asset
 
