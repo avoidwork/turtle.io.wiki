@@ -194,7 +194,7 @@ Determines which verbs are allowed against a URI
 **Example**
 
 ```javascript
-server.allows("/some/custom/path", "mydomain.com"); // ["GET", "POST", "PUT", "DELETE"]
+server.allows("/some/custom/path", "mydomain.com"); // "GET", "HEAD", "OPTIONS", "POST", "PUT", "DELETE"
 ```
 
 ### cipher
