@@ -103,15 +103,30 @@ _Number (8000)_
 
 Port the server will listen on.
 
+### ps
+_Number (2)_
+
+Number of worker processes to spawn (2), 1 queue & 1+ http.
+
 ### queue
 _Object_
 
 Request queue settings.
 
+	"status" : true // Queue status URIs
+	"size"   : 200  // Batch size of queue processing
+	"time"   : 1000 // Milliseconds between queue processing
+	"handler": null // Queue processing function
+
 ### root
 _String (./sites)_
 
 Relative path to the web root directory.
+
+### uid
+_Number (null)_
+
+[Optional] UID the workers should run as.
 
 ### vhosts
 _Object_
