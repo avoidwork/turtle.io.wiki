@@ -508,6 +508,32 @@ Restarts the server
 server.restart();
 ```
 
+### session.create
+Creates a session
+
+	@param  {Object} res HTTP(S) response Object
+	@param  {Object} req HTTP(S) request Object
+	@return {Object}     Session
+
+**Example**
+
+```javascript
+var session = server.session.create(res, req);
+```
+
+### session.destroy
+Destroys a session
+
+	@param  {Object} res HTTP(S) response Object
+	@param  {Object} req HTTP(S) request Object
+	@return {Object}     Instance
+
+**Example**
+
+```javascript
+server.session.destroy(res, req);
+```
+
 ### start
 Starts the server
 
