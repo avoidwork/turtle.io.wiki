@@ -170,6 +170,47 @@ server.all("/.*", function (res, req, timer) {
 });
 ```
 
+### allowed
+Verifies a method is allowed on a URI
+
+	@param  {String} method HTTP verb
+	@param  {String} uri    URI to query
+	@param  {String} host   Hostname
+	@return {Boolean}       Boolean indicating if method is allowed
+
+**Example**
+
+```javascript
+server.allowed("get", "/some/custom/path", "mydomain.com");
+```
+
+### allows
+Determines which verbs are allowed against a URI
+
+	@param  {String} url  URL to query
+	@param  {String} host Hostname
+	@return {String}      Allowed methods
+
+**Example**
+
+```javascript
+server.allows("/some/custom/path", "mydomain.com"); // ["GET", "POST", "PUT", "DELETE"]
+```
+
+### cipher
+Creates a cipher from two input parameters
+
+	@param  {String}  arg    String to encrypt
+	@param  {Boolean} encode [Optional] Encrypt or decrypt `arg` using `salt`, default is `true`
+	@param  {String}  salt   [Optional] Salt for encryption
+	@return {String}         Result of crypto operation
+
+**Example**
+
+```javascript
+server.cipher("Hello World!");
+```
+
 ### compressed
 Pipes compressed asset to Client, or schedules the creation of the asset
 
