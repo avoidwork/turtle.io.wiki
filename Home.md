@@ -111,12 +111,12 @@ Number of worker processes to spawn (2), 1 queue & 1+ http.
 ### queue
 _Object_
 
-Request queue settings.
+[Optional] Request queue settings.
 
-	"status" : true // Queue status URIs
-	"size"   : 200  // Batch size of queue processing
-	"time"   : 1000 // Milliseconds between queue processing
-	"handler": null // Queue processing function
+* status - Boolean representing queue status URI availability
+* size - Batch size of queue processing
+* time - Milliseconds between queue processing
+* handler - Queue processing function
 
 ### root
 _String (./sites)_
