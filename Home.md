@@ -103,6 +103,16 @@ _Number (8000)_
 
 Port the server will listen on.
 
+### proxy
+_Object_
+
+Proxy configuration.
+
+### proxy.rewrite
+_Array_
+
+Content-Type header values to apply URL rewrites to.
+
 ### ps
 _Number (2)_
 
