@@ -102,7 +102,7 @@ Logging configuration.
 ### pages
 _String (null)_
 
-Directory relative to `root` which has files named for HTTP status codes, to be served upon error,
+Directory relative to `root` which has files named for HTTP status codes, to be served upon error, e.g. `404.htm`.
 
 ### port
 _Number (8000)_
