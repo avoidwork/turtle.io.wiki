@@ -20,7 +20,7 @@ config = {
 	uid     : 100,
 	port    : 80,
 	root    : "/var/www",
-	pages   : "errors",
+	pages   : "custom",
 	vhosts  : {
 		"mycompany.com"      : "mycompany.com",
 		"www.mycompany.com"  : "mycompany.com",
