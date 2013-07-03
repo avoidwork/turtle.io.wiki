@@ -98,6 +98,11 @@ _Object_
 
 Logging configuration.
 
+### pages
+_String (null)_
+
+Directory relative to `root` which has files named for HTTP status codes, to be served upon error,
+
 ### port
 _Number (8000)_
 
