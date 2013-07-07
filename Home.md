@@ -650,5 +650,5 @@ server.put("/.*", function (req, res, timer) {
 ```
 
 ## License
-Copyright (c) 2012 Jason Mulligan  
+Copyright (c) 2013 Jason Mulligan  
 Licensed under the BSD-3 license.
