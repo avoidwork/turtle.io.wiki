@@ -291,8 +291,8 @@ server.cookie.set(res, "myCookie", "is awesome!", "7d", "mydomain.com");
 ### compressed
 Pipes compressed asset to Client, or schedules the creation of the asset
 
-	@param  {Object}  res     HTTP response Object
 	@param  {Object}  req     HTTP request Object
+	@param  {Object}  res     HTTP response Object
 	@param  {String}  etag    Etag header
 	@param  {String}  arg     Response body
 	@param  {Number}  code    Response status code
@@ -381,8 +381,8 @@ server.hash("hello world!");
 ### headers
 Sets response headers
 
-	@param  {Object}  res             Response object
-	@param  {Object}  req             Request object
+	@param  {Object}  req             HTTP(S) Request object
+	@param  {Object}  res             HTTP(S) Response object
 	@param  {Number}  status          [Optional] HTTP status code, default is 200
 	@param  {Object}  responseHeaders [Optional] HTTP headers to decorate the response with
 
