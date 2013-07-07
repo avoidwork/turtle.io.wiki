@@ -177,12 +177,12 @@ Sets a route for all HTTP verbs
 server.all("/.*", server.request);
 
 // or custom handling
-server.all("/.*", function (res, req, timer) {
+server.all("/.*", function (req, res, timer) {
 	// Some logic that handles CRUD operations
 	...
 
 	// Respond to the Client
-	server.respond(res, req, output[, status code, headers, timer]);
+	server.respond(req, res, output[, status code, headers, timer]);
 });
 ```
 
@@ -302,7 +302,7 @@ Pipes compressed asset to Client, or schedules the creation of the asset
 **Example**
 
 ```javascript
-server.compressed(res, req, "abcdef", "Hello world!"[, timer]);
+server.compressed(req, res, "abcdef", "Hello world!"[, timer]);
 ```
 
 ### compression
@@ -343,8 +343,8 @@ Error handler for requests
 **Example**
 
 ```javascript
-server.all("/.*", function (res, req, timer) {
-	something === true ? server.error(res, req, timer) : server.request(res, req, timer);
+server.all("/.*", function (req, res, timer) {
+	something === true ? server.error(req, res, timer) : server.request(req, res, timer);
 });
 ```
 
@@ -387,7 +387,7 @@ Sets response headers
 **Example**
 
 ```javascript
-server.headers(res, req, 200, {"Content-Length": 1234, "Content-Type": "application/json"});
+server.headers(req, res, 200, {"Content-Length": 1234, "Content-Type": "application/json"});
 ```
 
 ### log
@@ -449,8 +449,8 @@ server.put("/.*", server.request);
 ### queue
 Queues a request for processing
 
-	@param  {Object}   res      HTTP(S) response Object
 	@param  {Object}   req      HTTP(S) request Object
+	@param  {Object}   res      HTTP(S) response Object
 	@param  {Function} callback Callback function to execute when processed
 	@param  {String}   id       [Optional] Queue item ID
 	@param  {Object}   headers  [Optional] HTTP headers to decorate the response with
@@ -460,8 +460,8 @@ Queues a request for processing
 **Example**
 
 ```javascript
-server.post("/tokens", function (res, req, timer) {
-	server.queue(res, req, function () {
+server.post("/tokens", function (req, res, timer) {
+	server.queue(req, res, function () {
 		...
 	}, undefined, {Allow: "GET, POST"}, timer);
 });
@@ -485,21 +485,22 @@ server.redirect("/.*", "http://signup.ottawa.io", "ottawa.io");
 ### request
 Request handler which provides RESTful CRUD operations. Default route is for GET only.
 
-	@param  {Object} req HTTP(S) request Object
-	@param  {Object} res HTTP(S) response Object
-	@return {Object}     Instance
+	@param  {Object} req   HTTP(S) request Object
+	@param  {Object} res   HTTP(S) response Object
+	@param  {Object} timer Date instance
+	@return {Object}       Instance
 
 **Example**
 
 ```javascript
-server.request(req, res);
+server.request(req, res, timer);
 ```
 
 ### respond
 Echoes a response
 
-	@param  {Object}  res             Response object
-	@param  {Object}  req             Request object
+	@param  {Object}  req             HTTP(S) request Object
+	@param  {Object}  res             HTTP(S) response Object
 	@param  {Mixed}   output          [Optional] Response
 	@param  {Number}  status          [Optional] HTTP status code, default is 200
 	@param  {Object}  responseHeaders [Optional] HTTP headers to decorate the response with
@@ -510,7 +511,7 @@ Echoes a response
 **Example**
 
 ```javascript
-server.respond(res, req, output[, status code, headers, timer]);
+server.respond(req, res, output[, status code, headers, timer]);
 ```
 
 ### restart
@@ -540,27 +541,27 @@ var routes = server.routes();
 ### session.create
 Creates a session
 
-	@param  {Object} res HTTP(S) response Object
 	@param  {Object} req HTTP(S) request Object
+	@param  {Object} res HTTP(S) response Object
 	@return {Object}     Session
 
 **Example**
 
 ```javascript
-var session = server.session.create(res, req);
+var session = server.session.create(req, res);
 ```
 
 ### session.destroy
 Destroys a session
 
-	@param  {Object} res HTTP(S) response Object
 	@param  {Object} req HTTP(S) request Object
+	@param  {Object} res HTTP(S) response Object
 	@return {Object}     Instance
 
 **Example**
 
 ```javascript
-server.session.destroy(res, req);
+server.session.destroy(req, res);
 ```
 
 ### start
@@ -580,8 +581,8 @@ server.start();
 server.start({port: 80, root: "/var/www"});
 
 // or start with customization & error handling
-server.start({port: 80, root: "/var/www"}, function (res, req) {
-	server.respond(res, req, "custom error", 500);
+server.start({port: 80, root: "/var/www"}, function (req, res) {
+	server.respond(req, res, "custom error", 500);
 });
 ```
 ### status
@@ -635,16 +636,16 @@ var url = server.url(req);
 Writes files to disk (POST & PUT)
 
 	@param  {String} path  File path
-	@param  {Object} res   HTTP response Object
-	@param  {Object} req   HTTP request Object
+	@param  {Object} req   HTTP(S) request Object
+	@param  {Object} res   HTTP(S) response Object
 	@param  {Object} timer Date instance
 	@return {Object}       Instance
 
 **Example**
 
 ```javascript
-server.put("/.*", function (res, req, timer) {
-	server.write(req.url, res, req, timer);
+server.put("/.*", function (req, res, timer) {
+	server.write(req.url, req, res, timer);
 });
 ```
 
