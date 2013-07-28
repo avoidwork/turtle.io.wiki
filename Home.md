@@ -5,7 +5,7 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 #### Changes
 - 0.6.1: Custom routes receive a third parameter of a Date instance. This should be passed as a sixth parameter to `this.respond` if DTrace probes are important to you!
 - 0.10.0: The `req` & `res` parameters have reversed order in all APIs to be consistent with node.js and other projects.
-- 0.11.0: LRU cache is introduced for Etag validation; size of cache is controlled by `lru` property.
+- 0.11.0: LRU cache is introduced for Etag validation; size of cache is controlled by `cache` property.
 
 ## Examples
 
@@ -67,6 +67,11 @@ _Object_
 * authType - Type of authentication, may be basic or digest, optional, default is basic.
 * algorithm - Algorithm that will be used for authentication, may be MD5 or MD5-sess, optional, default is MD5. Only for digest authType.
 
+### cache
+_Number (1000)_
+
+Size of LRU cache for Etag validation.
+
 ### cert
 _Object_
 
@@ -101,11 +106,6 @@ Milliseconds to configure `toobusy.maxLag()`, default is 70.
 _Object_
 
 Logging configuration.
-
-### lru
-_Number (1000)_
-
-Size of LRU cache for Etag validation.
 
 ### pages
 _String (null)_
