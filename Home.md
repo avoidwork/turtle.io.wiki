@@ -77,7 +77,7 @@ Size of LRU cache for Etag validation.
 ### default
 _String_
 
-[Optional] Default hostname to handle requests which are not specified within _vhosts_; must be a valid entry within _vhosts_.
+***[Required]*** Default hostname to handle requests which are not specified within _vhosts_; must be a valid entry within _vhosts_.
 
 ### headers
 _Object_
@@ -152,7 +152,7 @@ _Number (null)_
 ### vhosts
 _Object_
 
-Virtual hosts the server will respond for, `key` is the hostname & `value` is the directory relative to `root`.
+***[Required]*** Virtual hosts the server will respond for, `key` is the hostname & `value` is the directory relative to `root`.
 
 ## API
 
