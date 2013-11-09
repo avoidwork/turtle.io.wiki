@@ -14,7 +14,7 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 
 ### Virtual hosts
 
-Virtual host keys are the hostname, and the value is the directory relative to "root".
+Virtual host keys are the hostname, and the value is the directory relative to "root". You must set the ***default*** value, otherwise turtle.io will not be able to handle all routes.
 
 ```javascript
 var turtle = require("turtle.io"),
