@@ -9,6 +9,7 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 - 0.10.0: The `req` & `res` parameters have reversed order in all APIs to be consistent with node.js and other projects.
 - 0.11.0: LRU cache is introduced for Etag validation; size of cache is controlled by `cache` property.
 - 0.12.0: Rewrote most of the app, changing the API. Dtrace probes & clustering are gone.
+- 0.12.29: Changed order of parameters for `this.proxy()`
 
 ## Examples
 
