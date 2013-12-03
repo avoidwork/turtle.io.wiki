@@ -148,7 +148,7 @@ _Object_
 ### uid
 _Number (null)_
 
-[Optional] UID the workers should run as.
+[Optional] UID the server runs as.
 
 ### vhosts
 _Object_
