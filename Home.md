@@ -93,9 +93,9 @@ _Array_
 Files to look for when accessing a directory resource.
 
 ### lag
-_Number_
+_Number_ (70)
 
-Milliseconds to configure `toobusy.maxLag()`, default is 70.
+Milliseconds to configure `toobusy.maxLag()`.
 
 ### logs
 _Object_
