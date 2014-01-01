@@ -103,27 +103,27 @@ _Object_
 Logging configuration.
 
 ### logs.format
-_String_
+_String_ (%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-agent}i\")
 
 Common Log Format string of tokens, defaulting to standard Virtual Host format.
 
 ### logs.level
-_String_
+_String_ ("info")
 
 Minimum Common Log Level which is emitted to `stdout`.
 
 ### logs.stdout
-_Boolean_
+_Boolean_ (true)
 
 Override & disable `stdout` emitting by setting to `false`.
 
 ### logs.syslog
-_Boolean_
+_Boolean_ (true)
 
 Override & disable `syslog` emitting by setting to `false`.
 
 ### logs.time
-_String_
+_String_ (D/MMM/YYYY:HH:mm:ss ZZ)
 
 Format for the date/time portion of a log message.
 
