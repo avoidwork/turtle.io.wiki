@@ -112,11 +112,6 @@ _String_
 
 Minimum Common Log Level which is emitted to `stdout`.
 
-### logs.level
-_String_
-
-Minimum Common Log Level which is emitted to `stdout`.
-
 ### logs.stdout
 _Boolean_
 
