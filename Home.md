@@ -11,6 +11,7 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 - 0.12.0: Rewrote most of the app, changing the API. Dtrace probes & clustering are gone.
 - 0.12.29: Changed order of parameters for `this.proxy()`
 - 1.1.0: Deprecated `this.cipher()`, fixed `this.respond()` & `this.session{}`
+- 1.1.4: Added `logs.syslog` boolean to configuration flags, to disable emitting to syslog
 
 ## Examples
 
@@ -100,6 +101,36 @@ Milliseconds to configure `toobusy.maxLag()`, default is 70.
 _Object_
 
 Logging configuration.
+
+### logs.format
+_String_
+
+Common Log Format string of tokens, defaulting to standard Virtual Host format.
+
+### logs.level
+_String_
+
+Minimum Common Log Level which is emitted to `stdout`.
+
+### logs.level
+_String_
+
+Minimum Common Log Level which is emitted to `stdout`.
+
+### logs.stdout
+_Boolean_
+
+Override & disable `stdout` emitting by setting to `false`.
+
+### logs.syslog
+_Boolean_
+
+Override & disable `syslog` emitting by setting to `false`.
+
+### logs.time
+_String_
+
+Format for the date/time portion of a log message.
 
 ### pages
 _String (null)_
