@@ -12,6 +12,8 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 - 0.12.29: Changed order of parameters for `this.proxy()`
 - 1.1.0: Deprecated `this.cipher()`, fixed `this.respond()` & `this.session{}`
 - 1.1.4: Added `logs.syslog` boolean to configuration flags, to disable emitting to syslog
+- 1.2.5: Refactored to use keigai, instead of abaaso
+- 2.0.0: Added support for Connect middleware, via `this.use()`
 
 ## Examples
 
