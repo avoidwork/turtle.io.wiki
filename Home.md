@@ -14,6 +14,8 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 - 1.1.4: Added `logs.syslog` boolean to configuration flags, to disable emitting to syslog
 - 1.2.0: Refactored to use keigai, instead of abaaso
 - 2.0.0: Added support for Connect middleware, via `this.use()`
+- 2.1.0: Fixed Etag related issues
+- 2.2.0: Removed baked in `cookie` & `session` in favor of middleware
 
 ## Examples
 
