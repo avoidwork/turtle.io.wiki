@@ -16,6 +16,7 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 - 2.0.0: Added support for Connect middleware, via `this.use()`
 - 2.1.0: Fixed Etag related issues
 - 2.2.0: Removed baked in `cookie` & `session` in favor of middleware
+- 2.3.0: Removed backed in authentication in favor of middleware
 
 ## Examples
 
@@ -64,17 +65,6 @@ The `request` object which is passed to every route handler as the second argume
 
 ## Configuration
 Configuration values can be set by editing `config.json` in the turtle.io directory, or by passing an Object to `start()`.
-
-### auth
-_Object_
-
-[Optional] HTTP Authentication configuration, `key` is the hostname & `value` is the parameters. The following are valid:
-
-* authRealm - Authentication realm.
-* authFile - File where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access.
-* authList - List where user details are stored in format {user:pass} or {user:passHash} for basic access and {user:realm:passHash} for digest access, ignored if authFile is specified.
-* authType - Type of authentication, may be basic or digest, optional, default is basic.
-* algorithm - Algorithm that will be used for authentication, may be MD5 or MD5-sess, optional, default is MD5. Only for digest authType.
 
 ### cache
 _Number (1000)_
@@ -155,15 +145,6 @@ Content-Type header values to apply URL rewrites to.
 _String (./sites)_
 
 Relative path to the web root directory.
-
-### session
-_Object_
-
-[Optional] Session configuration.
-
-* id - Session cookie name (sid)
-* valid - Semantic representation of how long a session is valid ("15m")
-* gc - Milliseconds between garbage collection of expired sessions (60000)
 
 ### ssl.cert
 _Object_
