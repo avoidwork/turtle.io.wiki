@@ -14,7 +14,7 @@ turtle.io is an easy to use web server for a node.js environment. Why have a com
 - 2.0.0: Added support for Connect middleware, via `this.use()`
 - 2.1.0: Fixed Etag related issues
 - 2.2.0: Removed baked in `cookie` & `session` in favor of middleware
-- 2.3.0: Removed backed in authentication in favor of middleware
+- 2.3.0: Removed baked in `authentication` in favor of middleware
 
 ## Examples
 
